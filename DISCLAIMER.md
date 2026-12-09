@@ -1,4 +1,4 @@
-# Health and Wellness Disclaimer
+# Disclaimer
 
 I maintain this website and its associated GitHub repository for my own personal use. Both are publicly accessible. I use the project to keep track of home remedies, yoga, and mindfulness practices I've learned about from conversations, videos, and articles. I do not offer the collection as guidance for other people. Some entries describe traditional or anecdotal practices, and the evidence for them may be limited.
 
