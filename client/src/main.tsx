@@ -7,11 +7,6 @@ import App from './App.tsx'
 import AilmentsHome from './AilmentsHome.tsx'
 import Ailment from './Ailment.tsx'
 
-        // <Routes>
-        //   <Route path="/" element={<Navigate to="/ailments/toothache" replace />} />
-        //   <Route path="/ailments/:slug" element={<AilmentPage />} />
-        //   <Route path="*" element={<Navigate to="/ailments/toothache" replace />} />
-        // </Routes>
 
 const router = createBrowserRouter([
   {
