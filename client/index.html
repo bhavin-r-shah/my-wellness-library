@@ -1,12 +1,20 @@
-<!doctype html>
+<!-- 
+ - Tells browser to run this page in HTML5 mode.
+ - Without this, browsers will run it in Quirks mode as it assumes that this website was built before modern web standards were established.
+ - Quirks mode provides backward compatibility for older websites, but breaks modern CSS frameworks like Flexbox, Grid etc.
+ - for e.g. in Standard HTML5 mode, width applies only to the content and padding & boder are added outside the width. But in Quirks mode, padding & border are inside the width. 
+ -->
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Wellness Library</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <head>
+        <!-- Use UTF-8 character encoding which can represents characters, symbols & emoticons across all human languages-->
+        <meta charset="UTF-8" />
+        <!-- Tells the browser to match this page's CSS width to the visible screen width (viewport) depending on the device and set initial zoom to 100% -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Wellness Library</title>
+    </head>
+    <body>
+        <div id="root"></div> <!-- React App Root Component will be inserted here -->
+        <script type="module" src="src/main.tsx"></script>
+    </body>
 </html>
