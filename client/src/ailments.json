@@ -1,0 +1,148 @@
+[
+  {
+    "id": "ailment-toothache",
+    "name": "Toothache",
+    "slug": "toothache",
+    "otherCommonNames": [
+      "tooth ache",
+      "tooth pain",
+      "dental pain"
+    ],
+    "homeRemedies": [
+      {
+        "id": "remedy-clove",
+        "name": "Clove",
+        "icon": "/images/clove.webp",
+        "details": "Clove contains eugenol, a substance with a numbing effect. Clove oil has traditionally been used for short-term relief of toothache.\n\nAsk a pharmacist or dentist before using a clove oil product. Concentrated clove oil can irritate the gums, and the cause of the pain may need dental treatment.",
+        "referenceLinks": [
+          {
+            "name": "European Medicines Agency · Clove oil",
+            "link": "https://www.ema.europa.eu/en/medicines/herbal/caryophylli-floris-aetheroleum"
+          }
+        ]
+      }
+    ],
+    "yogaPractices": []
+  },
+  {
+    "id": "ailment-cold",
+    "name": "Common cold",
+    "slug": "cold",
+    "otherCommonNames": [
+      "cold",
+      "head cold"
+    ],
+    "homeRemedies": [
+      {
+        "id": "remedy-ginger-lemon-tea",
+        "name": "Ginger-lemon tea",
+        "icon": "/images/ginger-tea.webp",
+        "details": "Warm ginger-lemon tea can help you keep up with fluids and may soothe a scratchy throat. Think of it as a comfort drink while you recover.\n\nSteep a few slices of fresh ginger in hot water, add a squeeze of lemon, and let it cool to a comfortable drinking temperature.",
+        "referenceLinks": [
+          {
+            "name": "NHS · Common cold self-care",
+            "link": "https://www.nhs.uk/conditions/common-cold/"
+          }
+        ]
+      },
+      {
+        "id": "remedy-bajra-rabra",
+        "name": "Bajra Rabra",
+        "icon": "",
+        "details": "",
+        "referenceLinks": [
+          {
+            "name": "the Bajra Rabra recipe video",
+            "link": "https://www.youtube.com/watch?v=h0-XWVXMvBU"
+          }
+        ]
+      }
+    ],
+    "yogaPractices": []
+  },
+  {
+    "id": "ailment-stomach-gas",
+    "name": "Stomach Gas",
+    "slug": "stomach-gas",
+    "otherCommonNames": [
+      "gas"
+    ],
+    "homeRemedies": [
+      {
+        "id": "remedy-hing",
+        "name": "Hing paste",
+        "icon": "",
+        "details": "Applying hing (asafoetida) paste to the navel is a traditional practice. Its effectiveness for stomach gas is unverified.",
+        "referenceLinks": []
+      },
+      {
+        "id": "remedy-gas-kadha",
+        "name": "Kadha for stomach gas",
+        "icon": "",
+        "details": "",
+        "referenceLinks": [
+          {
+            "name": "the stomach gas kadha video",
+            "link": "https://www.youtube.com/shorts/IYEE3lKosW4"
+          }
+        ]
+      },
+      {
+        "id": "remedy-rising-gas-kadha",
+        "name": "Kadha for gas coming up the stomach",
+        "icon": "",
+        "details": "",
+        "referenceLinks": [
+          {
+            "name": "the kadha video for gas coming up the stomach",
+            "link": "https://www.youtube.com/shorts/XHpZ1oMKC0Q"
+          }
+        ]
+      }
+    ],
+    "yogaPractices": [
+      {
+        "name": "Yoga for gas",
+        "link": "/yoga/remedy-yoga-gas"
+      }
+    ]
+  },
+  {
+    "id": "ailment-acidity",
+    "name": "Acidity",
+    "slug": "acidity",
+    "otherCommonNames": [],
+    "homeRemedies": [
+      {
+        "id": "remedy-acidity-short",
+        "name": "Acidity remedy 1",
+        "icon": "",
+        "details": "",
+        "referenceLinks": [
+          {
+            "name": "the first acidity remedy video",
+            "link": "https://www.youtube.com/shorts/UAGLEP7rU8s"
+          }
+        ]
+      },
+      {
+        "id": "remedy-acidity-video",
+        "name": "Acidity remedy 2",
+        "icon": "",
+        "details": "",
+        "referenceLinks": [
+          {
+            "name": "the second acidity remedy video",
+            "link": "https://www.youtube.com/watch?v=VSHsA8smEzI"
+          }
+        ]
+      }
+    ],
+    "yogaPractices": [
+      {
+        "name": "Yoga for acidity",
+        "link": "/yoga/remedy-yoga-acidity"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "remedy-yoga-gas",
+    "name": "Yoga for gas",
+    "icon": "",
+    "details": "",
+    "referenceLinks": [
+      {
+        "name": "the yoga video for gas",
+        "link": "https://www.youtube.com/watch?v=H--Eo5RHzoY"
+      }
+    ],
+    "relatedAilments": [
+      {
+        "name": "Stomach Gas",
+        "link": "/ailments/stomach-gas"
+      }
+    ]
+  },
+  {
+    "id": "remedy-yoga-acidity",
+    "name": "Yoga for acidity",
+    "icon": "",
+    "details": "",
+    "referenceLinks": [
+      {
+        "name": "the yoga video for acidity",
+        "link": "https://www.youtube.com/watch?v=rSwxM0VeEQY"
+      }
+    ],
+    "relatedAilments": [
+      {
+        "name": "Acidity",
+        "link": "/ailments/acidity"
+      }
+    ]
+  }
+]
