@@ -34,7 +34,7 @@ export function YogaDetail() {
       <Typography component="h1" variant="h1">Yoga for {guide.name.toLowerCase()}</Typography>
       <Card variant="outlined" sx={{ p: { xs: 3, sm: 4 } }}>
         <Typography>
-          Watch the <Link href={guide.video}>yoga video for {guide.name.toLowerCase()}</Link> on YouTube.
+          Watch the <Link href={guide.video} target="_blank" rel="noopener noreferrer">yoga video for {guide.name.toLowerCase()}</Link> on YouTube.
         </Typography>
       </Card>
       {ailment && <Link component={RouterLink} to={`/ailments/${ailment.slug}`}>See remedies for {ailment.name}</Link>}

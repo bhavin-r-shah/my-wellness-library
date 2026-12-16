@@ -36,12 +36,12 @@ export default function Ailment() {
               <Typography>
                 {remedy.summary}
                 {remedy.inlineSource && remedy.source && (
-                  <> <Link href={remedy.source.url}>{remedy.source.name}</Link>.</>
+                  <> <Link href={remedy.source.url} target="_blank" rel="noopener noreferrer">{remedy.source.name}</Link>.</>
                 )}
               </Typography>
               {remedy.note && <Typography color="text.secondary">{remedy.note}</Typography>}
               {remedy.source && !remedy.inlineSource && (
-                <Link href={remedy.source.url} sx={{ alignSelf: 'flex-start', fontWeight: 600 }} underline="hover">
+                <Link href={remedy.source.url} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start', fontWeight: 600 }} underline="hover">
                   {remedy.source.name}
                 </Link>
               )}
@@ -61,7 +61,7 @@ export default function Ailment() {
             <Stack spacing={2} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
               <Typography component="h3" variant="h3">Yoga for {yoga.name.toLowerCase()}</Typography>
               <Typography>
-                Watch the <Link href={yoga.video}>yoga video for {yoga.name.toLowerCase()}</Link> on YouTube.
+                Watch the <Link href={yoga.video} target="_blank" rel="noopener noreferrer">yoga video for {yoga.name.toLowerCase()}</Link> on YouTube.
               </Typography>
               <Link component={RouterLink} to={`/yoga/${yoga.slug}`} sx={{ alignSelf: 'start' }}>
                 View the yoga guide
@@ -74,7 +74,7 @@ export default function Ailment() {
       {ailment.care && <Box component="aside" aria-labelledby="care-heading" sx={{ bgcolor: '#e9eee4', borderRadius: 2, p: { xs: 3, sm: 4 } }}>
         <Typography id="care-heading" component="h2" variant="h3">When to seek care</Typography>
         <Typography sx={{ my: 1 }}>{ailment.care.guidance}</Typography>
-        <Link href={ailment.care.source.url} underline="hover" sx={{ fontWeight: 600 }}>{ailment.care.source.name}</Link>
+        <Link href={ailment.care.source.url} target="_blank" rel="noopener noreferrer" underline="hover" sx={{ fontWeight: 600 }}>{ailment.care.source.name}</Link>
       </Box>}
     </Stack>
   )
