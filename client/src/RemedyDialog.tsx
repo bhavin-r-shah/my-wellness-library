@@ -43,7 +43,7 @@ export default function RemedyDialog({
         <Stack spacing={2} sx={{ pt: 1 }}>
           {deleting
             ? <DialogContentText>Remove “{remedy.name}” from this {guide}?</DialogContentText>
-            : <RemedyFields value={fields} onChange={setFields} />}
+            : <RemedyFields value={fields} showRelatedAilments={section === 'yoga'} onChange={setFields} />}
           {error && <Alert severity="error">{error}</Alert>}
         </Stack>
       </DialogContent>

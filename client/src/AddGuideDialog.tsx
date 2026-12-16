@@ -3,9 +3,11 @@ import type { FormEvent } from 'react'
 import {
   Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography,
 } from '@mui/material'
-import { addCatalogGuide, catalogLabels } from './catalog'
+import type { YogaPracticeLink } from './ailments'
+import { addCatalogGuide, catalogLabels, useYogaCatalog } from './catalog'
 import type { CatalogSection } from './catalog'
 import RemedyFields from './RemedyFields'
+import RelatedLinksField from './RelatedLinksField'
 import { remedyFields, toRemedy, validReference } from './remedyForm'
 
 function newRemedy() {
@@ -26,6 +28,11 @@ export default function AddGuideDialog({
   const [name, setName] = useState('')
   const [icon, setIcon] = useState('')
   const [aliases, setAliases] = useState('')
+  const [relatedYogaPractices, setRelatedYogaPractices] = useState<YogaPracticeLink[]>([])
+  const yogaPractices = useYogaCatalog().flatMap((guide) => guide.remedies.map((practice) => ({
+    name: practice.name,
+    link: `/yoga/${guide.slug}#${practice.id}`,
+  })))
   const [remedies, setRemedies] = useState(() => [newRemedy()])
   const [error, setError] = useState('')
 
@@ -42,6 +49,7 @@ export default function AddGuideDialog({
         name: name.trim(),
         icon: icon.trim(),
         aliases: [...new Set(aliases.split(/[,\n]/).map((alias) => alias.trim()).filter(Boolean))],
+        relatedYogaPractices: relatedYogaPractices.length ? relatedYogaPractices : undefined,
         remedies: remedies.map(({ id, fields }) => toRemedy(fields, id)),
       })
     } catch {
@@ -62,12 +70,16 @@ export default function AddGuideDialog({
             onChange={(event) => setIcon(event.target.value)} />
           <TextField label="Other common names" value={aliases} helperText="Separate names with commas."
             onChange={(event) => setAliases(event.target.value)} />
+          {section === 'ailments' && (
+            <RelatedLinksField label="Related yoga practices" options={yogaPractices}
+              value={relatedYogaPractices} onChange={setRelatedYogaPractices} />
+          )}
           <Stack component="section" spacing={2} aria-labelledby="add-entries-heading">
             <Typography id="add-entries-heading" component="h3" variant="h3">{entriesLabel}</Typography>
             {remedies.map(({ id, fields }, index) => (
               <Box key={id} component="fieldset" sx={{ minWidth: 0, m: 0, p: 2, border: 1, borderRadius: 2, borderColor: 'divider' }}>
                 <Typography component="legend" sx={{ px: 1 }}>{entryLabel} {index + 1}</Typography>
-                <RemedyFields value={fields} onChange={(nextFields) => {
+                <RemedyFields value={fields} showRelatedAilments={section === 'yoga'} onChange={(nextFields) => {
                   setRemedies((current) => current.map((item) => item.id === id ? { id, fields: nextFields } : item))
                 }} />
                 <Button type="button" color="error" aria-label={`Remove ${entry} ${index + 1}`} sx={{ mt: 1 }}

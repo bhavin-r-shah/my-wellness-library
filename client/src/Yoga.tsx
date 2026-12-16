@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { Alert, Box, Link, Stack, Typography } from '@mui/material'
-import { Link as RouterLink, useParams } from 'react-router'
-import { useCatalog, useYogaCatalog } from './catalog'
+import { Link as RouterLink, useLocation, useParams } from 'react-router'
+import { useYogaCatalog } from './catalog'
 import CatalogIcon from './CatalogIcon'
 import RemedyList from './RemedyList'
 
 export function YogaDetail() {
-  const ailments = useCatalog()
+  const { hash } = useLocation()
   const { slug } = useParams()
   const guide = useYogaCatalog().find((item) => item.slug === slug)
   const title = guide ? `${guide.name} | Yoga & Wellness` : 'Yoga & Wellness'
@@ -15,11 +15,13 @@ export function YogaDetail() {
     document.title = `${title} | My Wellness Library`
   }, [title])
 
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash, slug])
+
   if (!guide) {
     return <Alert severity="info"><Link component={RouterLink} to="/yoga">Browse yoga guides</Link></Alert>
   }
-
-  const ailment = ailments.find((item) => item.yogaSlug === guide.slug)
 
   return (
     <Stack spacing={3}>
@@ -32,7 +34,6 @@ export function YogaDetail() {
         )}
       </Box>
       <RemedyList key={guide.id} guide={guide} section="yoga" />
-      {ailment && <Link component={RouterLink} to={`/ailments/${ailment.slug}`}>See remedies for {ailment.name}</Link>}
     </Stack>
   )
 }

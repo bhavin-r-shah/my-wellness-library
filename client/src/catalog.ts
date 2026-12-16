@@ -1,7 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { ailments } from './ailments'
-import type { Ailment, CatalogGuide, Remedy } from './ailments'
-import { yogaGuides } from './yoga'
+import ailmentsData from './ailments.json'
+import type { Ailment, CatalogGuide, Remedy, YogaGuide, YogaPracticeLink } from './ailments'
+import yogaData from './yoga.json'
+
+const ailments: Ailment[] = ailmentsData
+const yogaSeed: YogaGuide[] = yogaData
+const yogaGuides: CatalogGuide[] = yogaSeed.map(({ practices, ...guide }) => ({ ...guide, remedies: practices }))
 
 const storageKey = 'wellness-library.catalog.v1'
 const catalogChanged = 'wellness-catalog-changed'
@@ -61,7 +65,10 @@ function applyEdits<T extends CatalogGuide>(guides: T[], edits: CatalogEdits): T
       ...guide,
       remedies: guide.remedies.flatMap((remedy) => {
         const change = changes[remedy.id]
-        return change === null ? [] : [change ?? remedy]
+        if (change === null) return []
+        if (!change) return [remedy]
+
+        return [{ ...change, relatedAilments: change.relatedAilments ?? remedy.relatedAilments }]
       }),
     }
   })
@@ -90,7 +97,7 @@ export function saveRemedy(guideId: string, remedyId: string, remedy: Remedy | n
   saveEdits(edits)
 }
 
-export function addCatalogGuide(section: CatalogSection, details: Pick<CatalogGuide, 'name' | 'icon' | 'aliases' | 'remedies'>) {
+export function addCatalogGuide(section: CatalogSection, details: Pick<CatalogGuide, 'name' | 'icon' | 'aliases' | 'remedies'> & { relatedYogaPractices?: YogaPracticeLink[] }) {
   const edits = readEdits(snapshot())
   const addingYoga = section === 'yoga'
   const custom = addingYoga ? (edits.addedYogaGuides ??= []) : edits.addedAilments

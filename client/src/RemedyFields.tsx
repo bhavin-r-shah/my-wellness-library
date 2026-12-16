@@ -1,10 +1,14 @@
 import { Stack, TextField } from '@mui/material'
+import type { AilmentLink } from './ailments'
+import { useCatalog } from './catalog'
+import RelatedLinksField from './RelatedLinksField'
 import type { RemedyFieldsValue } from './remedyForm'
 
 export default function RemedyFields({
-  value, onChange,
+  value, showRelatedAilments, onChange,
 }: {
   value: RemedyFieldsValue
+  showRelatedAilments?: boolean
   onChange: (value: RemedyFieldsValue) => void
 }) {
   return (
@@ -17,6 +21,19 @@ export default function RemedyFields({
         onChange={(event) => onChange({ ...value, steps: event.target.value })} />
       <TextField label="Reference link" type="url" value={value.referenceLink}
         onChange={(event) => onChange({ ...value, referenceLink: event.target.value })} />
+      {showRelatedAilments && (
+        <RelatedAilmentsField value={value.relatedAilments ?? []}
+          onChange={(relatedAilments) => onChange({ ...value, relatedAilments })} />
+      )}
     </Stack>
+  )
+}
+
+function RelatedAilmentsField({ value, onChange }: { value: AilmentLink[]; onChange: (links: AilmentLink[]) => void }) {
+  const options = useCatalog().map((ailment) => ({ name: ailment.name, link: `/ailments/${ailment.slug}` }))
+  return (
+    <RelatedLinksField label="Related ailments" options={options}
+      value={value.map(({ name, lnk }) => ({ name, link: lnk }))}
+      onChange={(links) => onChange(links.map(({ name, link }) => ({ name, lnk: link })))} />
   )
 }

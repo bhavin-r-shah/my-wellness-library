@@ -1,10 +1,11 @@
-import type { Remedy } from './ailments'
+import type { AilmentLink, Remedy } from './ailments'
 
 export type RemedyFieldsValue = {
   title: string
   icon: string
   steps: string
   referenceLink: string
+  relatedAilments?: AilmentLink[]
 }
 
 export function remedyFields(remedy?: Remedy): RemedyFieldsValue {
@@ -13,6 +14,7 @@ export function remedyFields(remedy?: Remedy): RemedyFieldsValue {
     icon: remedy?.icon ?? remedy?.image?.src ?? '',
     steps: [remedy?.summary, remedy?.note].filter(Boolean).join('\n\n'),
     referenceLink: remedy?.source?.url ?? '',
+    relatedAilments: remedy?.relatedAilments,
   }
 }
 
@@ -40,7 +42,7 @@ export function toRemedy(fields: RemedyFieldsValue, id: string, original?: Remed
     summary: original && steps === originalFields.steps ? original.summary : steps,
     note: steps === originalFields.steps ? original?.note : undefined,
     inlineSource: original?.inlineSource,
-    yogaSlug: original?.yogaSlug,
+    relatedAilments: fields.relatedAilments,
     source: referenceLink ? {
       url: referenceLink,
       name: referenceLink === originalFields.referenceLink ? original?.source?.name ?? 'View reference' : original?.inlineSource ? 'the reference' : 'View reference',
