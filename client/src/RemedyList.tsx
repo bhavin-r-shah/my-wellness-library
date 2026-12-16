@@ -1,22 +1,40 @@
 import { useState } from 'react'
 import { Box, Button, Card, Link, Stack, Typography } from '@mui/material'
-import type { CatalogGuide } from './ailments'
+import { Link as RouterLink } from 'react-router'
+import type { CatalogGuide, YogaPracticeLink } from './ailments'
 import { catalogLabels } from './catalog'
 import type { CatalogSection } from './catalog'
 import CatalogIcon from './CatalogIcon'
 import RemedyDialog from './RemedyDialog'
 import RelatedLinks from './RelatedLinks'
 
-export default function RemedyList({ guide, section }: { guide: CatalogGuide; section: CatalogSection }) {
+export default function RemedyList({
+  guide, section, yogaLinks = [],
+}: {
+  guide: CatalogGuide
+  section: CatalogSection
+  yogaLinks?: YogaPracticeLink[]
+}) {
   const [dialog, setDialog] = useState<{ action: 'edit' | 'delete'; id: string }>()
   const selectedRemedy = guide.remedies.find((remedy) => remedy.id === dialog?.id)
   const { entries } = catalogLabels[section]
+  const remedyIds = new Set(guide.remedies.map((remedy) => remedy.id))
+  const linkedRemedies = new Map<string, YogaPracticeLink[]>()
+  const otherPractices = []
+  for (const practice of yogaLinks) {
+    const practiceId = practice.link.split('#')[1]
+    if (practiceId && remedyIds.has(practiceId)) {
+      linkedRemedies.set(practiceId, [...(linkedRemedies.get(practiceId) ?? []), practice])
+    } else {
+      otherPractices.push(practice)
+    }
+  }
 
   return (
     <>
       <Stack component="section" aria-labelledby="catalog-entries-heading" spacing={2}>
-        <Typography id="catalog-entries-heading" component="h2" variant="h2">{section === 'ailments' ? 'Home remedies' : 'Practices'}</Typography>
-        {guide.remedies.length === 0 && <Typography color="text.secondary">No {entries} listed.</Typography>}
+        <Typography id="catalog-entries-heading" component="h2" variant="h2">{section === 'ailments' ? 'Home Remedies & Yoga Practices' : 'Practices'}</Typography>
+        {guide.remedies.length === 0 && yogaLinks.length === 0 && <Typography color="text.secondary">No {entries} listed.</Typography>}
         {guide.remedies.map((remedy) => (
           <Card component="article" variant="outlined" key={remedy.id} id={section === 'yoga' ? remedy.id : undefined} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: remedy.image ? '3fr 2fr' : '1fr' } }}>
             <Stack spacing={2} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
@@ -33,6 +51,11 @@ export default function RemedyList({ guide, section }: { guide: CatalogGuide; se
                   {remedy.source.name}
                 </Link>
               )}
+              {linkedRemedies.get(remedy.id)?.map(({ link }) => (
+                <Link key={link} component={RouterLink} to={link} sx={{ alignSelf: 'flex-start' }}>
+                  View yoga practice
+                </Link>
+              ))}
               <RelatedLinks
                 title="Related ailments"
                 links={remedy.relatedAilments?.map(({ name, lnk }) => ({ name, link: lnk }))}
@@ -52,6 +75,16 @@ export default function RemedyList({ guide, section }: { guide: CatalogGuide; se
               height={640}
               sx={{ width: '100%', height: { xs: 220, md: '100%' }, minHeight: 0, objectFit: 'cover', bgcolor: 'primary.dark' }}
             />}
+          </Card>
+        ))}
+        {otherPractices.map(({ name, link }) => (
+          <Card component="article" variant="outlined" key={link}>
+            <Stack spacing={2} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
+              <Typography component="h3" variant="h3">{name}</Typography>
+              <Link component={RouterLink} to={link} sx={{ alignSelf: 'flex-start' }}>
+                View yoga practice
+              </Link>
+            </Stack>
           </Card>
         ))}
       </Stack>

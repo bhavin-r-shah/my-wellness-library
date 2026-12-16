@@ -6,7 +6,6 @@ import { useParams } from 'react-router'
 import { useCatalog } from './catalog'
 import CatalogIcon from './CatalogIcon'
 import RemedyList from './RemedyList'
-import RelatedLinks from './RelatedLinks'
 
 export default function Ailment() {
   const { slug } = useParams()
@@ -33,8 +32,7 @@ export default function Ailment() {
         )}
       </Box>
 
-      <RemedyList key={ailment.id} guide={ailment} section="ailments" />
-      <RelatedLinks heading="h2" title="Related yoga practices" links={ailment.relatedYogaPractices} />
+      <RemedyList key={ailment.id} guide={ailment} section="ailments" yogaLinks={ailment.relatedYogaPractices} />
 
       {ailment.care && <Box component="aside" aria-labelledby="care-heading" sx={{ bgcolor: '#e9eee4', borderRadius: 2, p: { xs: 3, sm: 4 } }}>
         <Typography id="care-heading" component="h2" variant="h3">When to seek care</Typography>
