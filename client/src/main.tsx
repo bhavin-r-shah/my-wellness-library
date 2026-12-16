@@ -6,6 +6,7 @@ import { RouterProvider } from 'react-router/dom'
 import App from './App.tsx'
 import AilmentsHome from './AilmentsHome.tsx'
 import Ailment from './Ailment.tsx'
+import { YogaDetail, YogaHome } from './Yoga.tsx'
 
 
 const router = createBrowserRouter([
@@ -20,7 +21,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/ailments",
-        element: < AilmentsHome />,
+        element: <AilmentsHome />,
       },
       {
         path: "/ailments/:slug",
@@ -28,8 +29,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/yoga",
-        // element: <Yoga />,
-      }
+        element: <YogaHome />,
+      },
+      {
+        path: "/yoga/:slug",
+        element: <YogaDetail />,
+      },
     ],
   },
 ]);
