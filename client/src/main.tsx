@@ -4,9 +4,9 @@ import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom' 
 import App from './App.tsx'
-import AilmentsHome from './AilmentsHome.tsx'
+import { AilmentsHome, YogaHome } from './CatalogHome.tsx'
 import Ailment from './Ailment.tsx'
-import { YogaDetail, YogaHome } from './Yoga.tsx'
+import { YogaDetail } from './Yoga.tsx'
 
 
 const router = createBrowserRouter([

@@ -1,4 +1,4 @@
-import { acidityYoga, gasYoga } from './yoga'
+import { acidityYoga, gasYoga, yogaRemedy } from './yoga'
 
 export type Remedy = {
   id: string
@@ -12,7 +12,7 @@ export type Remedy = {
   yogaSlug?: string
 }
 
-export type Ailment = {
+export type CatalogGuide = {
   id: string
   slug: string
   name: string
@@ -20,20 +20,11 @@ export type Ailment = {
   aliases: string[]
   summary: string
   remedies: Remedy[]
-  yogaSlug?: string
-  care?: { guidance: string; source: { name: string; url: string } }
 }
 
-function yogaRemedy(guide: typeof gasYoga): Remedy {
-  const topic = guide.name.toLowerCase()
-  return {
-    id: `remedy-yoga-${guide.slug}`,
-    name: `Yoga for ${topic}`,
-    summary: 'Watch',
-    inlineSource: true,
-    source: { name: `the yoga video for ${topic}`, url: guide.video },
-    yogaSlug: guide.slug,
-  }
+export type Ailment = CatalogGuide & {
+  yogaSlug?: string
+  care?: { guidance: string; source: { name: string; url: string } }
 }
 
 export const ailments: Ailment[] = [
@@ -119,7 +110,7 @@ export const ailments: Ailment[] = [
         inlineSource: true,
         source: { name: 'the kadha video for gas coming up the stomach', url: 'https://www.youtube.com/shorts/XHpZ1oMKC0Q' },
       },
-      yogaRemedy(gasYoga),
+      { ...yogaRemedy(gasYoga), yogaSlug: gasYoga.slug },
     ],
   },
   {
@@ -144,7 +135,7 @@ export const ailments: Ailment[] = [
         inlineSource: true,
         source: { name: 'the second acidity remedy video', url: 'https://www.youtube.com/watch?v=VSHsA8smEzI' },
       },
-      yogaRemedy(acidityYoga),
+      { ...yogaRemedy(acidityYoga), yogaSlug: acidityYoga.slug },
     ],
   },
 ]

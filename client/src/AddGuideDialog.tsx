@@ -3,7 +3,8 @@ import type { FormEvent } from 'react'
 import {
   Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography,
 } from '@mui/material'
-import { addAilment } from './catalog'
+import { addCatalogGuide, catalogLabels } from './catalog'
+import type { CatalogSection } from './catalog'
 import RemedyFields from './RemedyFields'
 import { remedyFields, toRemedy, validReference } from './remedyForm'
 
@@ -11,12 +12,17 @@ function newRemedy() {
   return { id: crypto.randomUUID(), fields: remedyFields() }
 }
 
-export default function AddAilmentDialog({
-  onClose, onSave,
+export default function AddGuideDialog({
+  section, onClose, onSave,
 }: {
+  section: CatalogSection
   onClose: () => void
   onSave: (slug: string) => void
 }) {
+  const { guide, entry, entries } = catalogLabels[section]
+  const guideLabel = guide[0].toUpperCase() + guide.slice(1)
+  const entryLabel = entry[0].toUpperCase() + entry.slice(1)
+  const entriesLabel = entries[0].toUpperCase() + entries.slice(1)
   const [name, setName] = useState('')
   const [icon, setIcon] = useState('')
   const [aliases, setAliases] = useState('')
@@ -26,47 +32,47 @@ export default function AddAilmentDialog({
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!name.trim() || remedies.some(({ fields }) => !fields.title.trim() || !validReference(fields.referenceLink))) {
-      setError('Enter the ailment name and each remedy title. Reference links must be HTTP or HTTPS URLs.')
+      setError(`Enter the ${guide} name and each ${entry} title. Reference links must be HTTP or HTTPS URLs.`)
       return
     }
 
     let slug: string
     try {
-      slug = addAilment({
+      slug = addCatalogGuide(section, {
         name: name.trim(),
         icon: icon.trim(),
         aliases: [...new Set(aliases.split(/[,\n]/).map((alias) => alias.trim()).filter(Boolean))],
         remedies: remedies.map(({ id, fields }) => toRemedy(fields, id)),
       })
     } catch {
-      setError('Your browser could not save this ailment.')
+      setError(`Your browser could not save this ${guide}.`)
       return
     }
     onSave(slug)
   }
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="add-ailment-title"
+    <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="add-guide-title"
       slotProps={{ paper: { component: 'form', onSubmit: submit } }}>
-      <DialogTitle id="add-ailment-title">Add ailment</DialogTitle>
+      <DialogTitle id="add-guide-title">Add {guide}</DialogTitle>
       <DialogContent dividers>
         <Stack spacing={3}>
-          <TextField label="Ailment name" required autoFocus value={name} onChange={(event) => setName(event.target.value)} />
-          <TextField label="Ailment icon" value={icon} helperText="Use an emoji or an image URL."
+          <TextField label={`${guideLabel} name`} required autoFocus value={name} onChange={(event) => setName(event.target.value)} />
+          <TextField label={`${guideLabel} icon`} value={icon} helperText="Use an emoji or an image URL."
             onChange={(event) => setIcon(event.target.value)} />
           <TextField label="Other common names" value={aliases} helperText="Separate names with commas."
             onChange={(event) => setAliases(event.target.value)} />
-          <Stack component="section" spacing={2} aria-labelledby="add-remedies-heading">
-            <Typography id="add-remedies-heading" component="h3" variant="h3">Remedies</Typography>
+          <Stack component="section" spacing={2} aria-labelledby="add-entries-heading">
+            <Typography id="add-entries-heading" component="h3" variant="h3">{entriesLabel}</Typography>
             {remedies.map(({ id, fields }, index) => (
               <Box key={id} component="fieldset" sx={{ minWidth: 0, m: 0, p: 2, border: 1, borderRadius: 2, borderColor: 'divider' }}>
-                <Typography component="legend" sx={{ px: 1 }}>Remedy {index + 1}</Typography>
+                <Typography component="legend" sx={{ px: 1 }}>{entryLabel} {index + 1}</Typography>
                 <RemedyFields value={fields} onChange={(nextFields) => {
                   setRemedies((current) => current.map((item) => item.id === id ? { id, fields: nextFields } : item))
                 }} />
-                <Button type="button" color="error" aria-label={`Remove remedy ${index + 1}`} sx={{ mt: 1 }}
+                <Button type="button" color="error" aria-label={`Remove ${entry} ${index + 1}`} sx={{ mt: 1 }}
                   onClick={() => setRemedies((current) => current.filter((item) => item.id !== id))}>
-                  Remove remedy
+                  Remove {entry}
                 </Button>
               </Box>
             ))}
@@ -75,7 +81,7 @@ export default function AddAilmentDialog({
                 const remedy = newRemedy()
                 setRemedies((current) => [...current, remedy])
               }}>
-              Add remedy
+              Add {entry}
             </Button>
           </Stack>
           {error && <Alert severity="error">{error}</Alert>}
@@ -83,7 +89,7 @@ export default function AddAilmentDialog({
       </DialogContent>
       <DialogActions>
         <Button type="button" onClick={onClose}>Cancel</Button>
-        <Button type="submit" variant="contained">Save ailment</Button>
+        <Button type="submit" variant="contained">Save {guide}</Button>
       </DialogActions>
     </Dialog>
   )
