@@ -1,39 +1,46 @@
-import { Stack, TextField } from '@mui/material'
-import type { AilmentLink } from './ailments'
-import { useCatalog } from './catalog'
-import RelatedLinksField from './RelatedLinksField'
+import { Button, Stack, TextField, Typography } from '@mui/material'
 import type { RemedyFieldsValue } from './remedyForm'
 
 export default function RemedyFields({
-  value, showRelatedAilments, onChange,
+  value, onChange,
 }: {
   value: RemedyFieldsValue
-  showRelatedAilments?: boolean
   onChange: (value: RemedyFieldsValue) => void
 }) {
   return (
     <Stack spacing={2}>
-      <TextField label="Title" required value={value.title}
-        onChange={(event) => onChange({ ...value, title: event.target.value })} />
+      <TextField label="Name" required value={value.name}
+        onChange={(event) => onChange({ ...value, name: event.target.value })} />
       <TextField label="Icon" value={value.icon} helperText="Use an emoji or an image URL."
         onChange={(event) => onChange({ ...value, icon: event.target.value })} />
-      <TextField label="Steps" multiline minRows={3} value={value.steps}
-        onChange={(event) => onChange({ ...value, steps: event.target.value })} />
-      <TextField label="Reference link" type="url" value={value.referenceLink}
-        onChange={(event) => onChange({ ...value, referenceLink: event.target.value })} />
-      {showRelatedAilments && (
-        <RelatedAilmentsField value={value.relatedAilments ?? []}
-          onChange={(relatedAilments) => onChange({ ...value, relatedAilments })} />
-      )}
+      <TextField label="Details" multiline minRows={3} value={value.details}
+        onChange={(event) => onChange({ ...value, details: event.target.value })} />
+      <Stack spacing={2}>
+        <Typography sx={{ fontWeight: 650 }}>Reference links</Typography>
+        {value.referenceLinks.map(({ name, link }, index) => (
+          <Stack key={index} spacing={1} sx={{ pl: 2, borderLeft: 1, borderColor: 'divider' }}>
+            <TextField label={`Link label ${index + 1}`} value={name}
+              onChange={(event) => onChange({
+                ...value,
+                referenceLinks: value.referenceLinks.map((item, i) => i === index ? { ...item, name: event.target.value } : item),
+              })} />
+            <TextField label={`Reference URL ${index + 1}`} type="url" required value={link}
+              onChange={(event) => onChange({
+                ...value,
+                referenceLinks: value.referenceLinks.map((item, i) => i === index ? { ...item, link: event.target.value } : item),
+              })} />
+            <Button sx={{ alignSelf: 'flex-start' }} color="error"
+              aria-label={`Remove reference link ${index + 1}`}
+              onClick={() => onChange({ ...value, referenceLinks: value.referenceLinks.filter((_, i) => i !== index) })}>
+              Remove link
+            </Button>
+          </Stack>
+        ))}
+        <Button variant="outlined" sx={{ alignSelf: 'flex-start' }}
+          onClick={() => onChange({ ...value, referenceLinks: [...value.referenceLinks, { name: '', link: '' }] })}>
+          Add reference link
+        </Button>
+      </Stack>
     </Stack>
-  )
-}
-
-function RelatedAilmentsField({ value, onChange }: { value: AilmentLink[]; onChange: (links: AilmentLink[]) => void }) {
-  const options = useCatalog().map((ailment) => ({ name: ailment.name, link: `/ailments/${ailment.slug}` }))
-  return (
-    <RelatedLinksField label="Related ailments" options={options}
-      value={value.map(({ name, lnk }) => ({ name, link: lnk }))}
-      onChange={(links) => onChange(links.map(({ name, link }) => ({ name, lnk: link })))} />
   )
 }

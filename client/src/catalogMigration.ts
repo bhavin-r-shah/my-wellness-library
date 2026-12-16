@@ -1,0 +1,101 @@
+import type { Ailment, CatalogLink, Remedy, YogaPractice } from './ailments'
+
+type PreviousRemedy = {
+  id: string
+  name: string
+  icon?: string
+  image?: { src: string }
+  summary: string
+  note?: string
+  source?: { name: string; url: string }
+  inlineSource?: boolean
+  relatedAilments?: { name: string; lnk: string }[]
+}
+
+type PreviousGuide = {
+  id: string
+  name: string
+  slug: string
+  aliases: string[]
+  remedies: PreviousRemedy[]
+  relatedYogaPractices?: CatalogLink[]
+}
+
+type PreviousEdits = {
+  addedAilments?: PreviousGuide[]
+  addedYogaGuides?: PreviousGuide[]
+  remedies?: Record<string, Record<string, PreviousRemedy | null>>
+}
+
+export const builtinYogaRoutes: Record<string, string> = {
+  gas: 'remedy-yoga-gas',
+  acidity: 'remedy-yoga-acidity',
+}
+
+function convertRemedy(remedy: PreviousRemedy): Remedy {
+  const { id, name, icon, image, summary, note, source, inlineSource } = remedy
+  // Legacy descriptions for inline sources were sometimes just the lead-in “Watch”.
+  const description = inlineSource && source && /^(Watch|For the .+, watch)$/.test(summary) ? '' : summary
+  return {
+    id, name, icon: icon ?? image?.src ?? '',
+    details: [description, note].filter(Boolean).join('\n\n'),
+    referenceLinks: source ? [{ name: source.name, link: source.url }] : [],
+  }
+}
+
+function convertPractice(practice: PreviousRemedy, fallback?: YogaPractice): YogaPractice {
+  return {
+    ...convertRemedy(practice),
+    relatedAilments: practice.relatedAilments?.map(({ name, lnk }) => ({ name, link: lnk }))
+      ?? fallback?.relatedAilments ?? [],
+  }
+}
+
+export function migrateCatalog(legacy: PreviousEdits, yogaSeed: YogaPractice[]) {
+  const previousRemedies = legacy.remedies ?? {}
+  const yogaRoutes = { ...builtinYogaRoutes }
+  const practices: Record<string, YogaPractice | null> = {}
+  const seedById = new Map(yogaSeed.map((practice) => [practice.id, practice]))
+
+  for (const [slug, id] of Object.entries(builtinYogaRoutes)) {
+    const directEdit = previousRemedies[`yoga-${slug}`]?.[id]
+    const linkedEdit = Object.entries(previousRemedies)
+      .find(([owner, changes]) => owner.startsWith('ailment-') && changes[id])?.[1][id]
+    const previous = directEdit === undefined ? linkedEdit : directEdit
+    if (previous !== undefined) practices[id] = previous && convertPractice(previous, seedById.get(id))
+  }
+
+  for (const guide of legacy.addedYogaGuides ?? []) {
+    for (const practice of guide.remedies) {
+      const previous = previousRemedies[guide.id]?.[practice.id]
+      if (previous === null) continue
+      practices[practice.id] = convertPractice(previous ?? practice)
+      yogaRoutes[guide.slug] ??= practice.id
+    }
+  }
+
+  const addedAilments: Ailment[] = (legacy.addedAilments ?? []).map((guide) => ({
+    id: guide.id,
+    name: guide.name,
+    slug: guide.slug,
+    otherCommonNames: guide.aliases,
+    homeRemedies: guide.remedies.map(convertRemedy),
+    yogaPractices: (guide.relatedYogaPractices ?? []).map(({ name, link }) => {
+      const [path, practiceId] = link.split('#')
+      const id = practiceId || yogaRoutes[path.slice('/yoga/'.length)]
+      return { name, link: id ? `/yoga/${id}` : link }
+    }),
+  }))
+
+  const yogaGuideIds = new Set([
+    ...Object.keys(builtinYogaRoutes).map((slug) => `yoga-${slug}`),
+    ...(legacy.addedYogaGuides ?? []).map((guide) => guide.id),
+  ])
+  const remedies = Object.fromEntries(Object.entries(previousRemedies)
+    .filter(([guideId]) => !yogaGuideIds.has(guideId))
+    .map(([guideId, changes]) => [guideId, Object.fromEntries(Object.entries(changes)
+      .filter(([id]) => !seedById.has(id))
+      .map(([id, value]) => [id, value && convertRemedy(value)]))]))
+
+  return { addedAilments, remedies, practices, yogaRoutes }
+}

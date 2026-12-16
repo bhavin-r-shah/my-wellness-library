@@ -5,12 +5,11 @@ import CatalogIcon from './CatalogIcon'
 
 type GuideListProps = {
   title: string
-  summary: string
   action?: ReactNode
-  guides: { icon?: string; name: string; path: string; summary: string }[]
+  guides: { icon?: string; name: string; path: string; summary?: string }[]
 }
 
-export default function GuideList({ title, summary, action, guides }: GuideListProps) {
+export default function GuideList({ title, action, guides }: GuideListProps) {
   return (
     <Stack spacing={4}>
       <Box sx={{ borderRadius: 3, bgcolor: '#e9eee4', p: { xs: 3, sm: 5 } }}>
@@ -19,7 +18,6 @@ export default function GuideList({ title, summary, action, guides }: GuideListP
           <Typography component="h1" variant="h1">{title}</Typography>
           {action}
         </Stack>
-        <Typography color="text.secondary" sx={{ mt: 1, fontSize: '1.125rem' }}>{summary}</Typography>
       </Box>
       <Box component="ul" sx={{
         display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },

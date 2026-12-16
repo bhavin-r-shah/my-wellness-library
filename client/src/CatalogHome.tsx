@@ -1,63 +1,60 @@
 import { useState } from 'react'
 import { Button } from '@mui/material'
 import { useNavigate } from 'react-router'
-import AddGuideDialog from './AddGuideDialog'
-import type { CatalogGuide } from './ailments'
-import { catalogLabels, useCatalog, useYogaCatalog } from './catalog'
-import type { CatalogSection } from './catalog'
+import AddAilmentDialog from './AddAilmentDialog'
+import { savePractice, useCatalog, useYogaCatalog } from './catalog'
 import GuideList from './GuideList'
+import RemedyDialog from './RemedyDialog'
 
 export function AilmentsHome() {
-  return (
-    <CatalogHome
-      section="ailments"
-      title="Ailments"
-      summary="Explore home remedies and related wellness resources."
-      guides={useCatalog()}
-    />
-  )
-}
-
-export function YogaHome() {
-  return (
-    <CatalogHome
-      section="yoga"
-      title="Yoga & Wellness"
-      summary="Browse yoga practices by topic."
-      guides={useYogaCatalog()}
-    />
-  )
-}
-
-function CatalogHome({
-  section, title, summary, guides,
-}: {
-  section: CatalogSection
-  title: string
-  summary: string
-  guides: CatalogGuide[]
-}) {
+  const ailments = useCatalog()
   const navigate = useNavigate()
   const [adding, setAdding] = useState(false)
 
   return (
     <>
       <GuideList
-        title={title}
-        summary={summary}
-        action={<Button variant="contained" onClick={() => setAdding(true)}>Add {catalogLabels[section].guide}</Button>}
-        guides={guides.map((guide) => ({
-          name: guide.name,
-          icon: guide.icon,
-          summary: guide.summary || guide.aliases.join(', '),
-          path: `/${section}/${guide.slug}`,
+        title="Ailments"
+        action={<Button variant="contained" onClick={() => setAdding(true)}>Add ailment</Button>}
+        guides={ailments.map((ailment) => ({
+          name: ailment.name,
+          summary: ailment.otherCommonNames.join(', '),
+          path: `/ailments/${ailment.slug}`,
+        }))}
+      />
+      {adding && <AddAilmentDialog onClose={() => setAdding(false)} onSave={(slug) => {
+        setAdding(false)
+        navigate(`/ailments/${slug}`)
+      }} />}
+    </>
+  )
+}
+
+export function YogaHome() {
+  const practices = useYogaCatalog()
+  const ailments = useCatalog()
+  const navigate = useNavigate()
+  const [adding, setAdding] = useState(false)
+
+  return (
+    <>
+      <GuideList
+        title="Yoga & Wellness"
+        action={<Button variant="contained" onClick={() => setAdding(true)}>Add yoga practice</Button>}
+        guides={practices.map((practice) => ({
+          name: practice.name,
+          icon: practice.icon,
+          path: `/yoga/${practice.id}`,
         }))}
       />
       {adding && (
-        <AddGuideDialog section={section} onClose={() => setAdding(false)} onSave={(slug) => {
-          setAdding(false)
-          navigate(`/${section}/${slug}`)
-        }} />
+        <RemedyDialog kind="yoga practice" ailments={ailments.map(({ name, slug }) => ({ name, link: `/ailments/${slug}` }))}
+          onClose={() => setAdding(false)} onSave={(practice) => {
+            if (practice) {
+              savePractice(practice.id, practice)
+              navigate(`/yoga/${practice.id}`)
+            }
+          }} />
       )}
     </>
   )

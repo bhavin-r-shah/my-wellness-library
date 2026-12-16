@@ -1,44 +1,61 @@
-import { useEffect } from 'react'
-import {
-  Alert, Box, Link, Stack, Typography,
-} from '@mui/material'
-import { useParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Alert, Box, Card, CardActionArea, Stack, Tab, Tabs, Typography } from '@mui/material'
+import { Link, useParams } from 'react-router'
+import type { Ailment as AilmentRecord } from './ailments'
 import { useCatalog } from './catalog'
-import CatalogIcon from './CatalogIcon'
 import RemedyList from './RemedyList'
 
 export default function Ailment() {
   const { slug } = useParams()
   const ailment = useCatalog().find((item) => item.slug === slug)
+  const title = ailment ? `${ailment.name} | My Wellness Library` : 'My Wellness Library'
 
   useEffect(() => {
-    document.title = ailment ? `${ailment.name} | My Wellness Library` : 'My Wellness Library'
-  }, [ailment])
+    document.title = title
+  }, [title])
 
   if (!ailment) {
     return <Alert severity="info">Choose an ailment from the menu to see its remedies.</Alert>
   }
 
+  return <AilmentDetails key={ailment.id} ailment={ailment} />
+}
+
+function AilmentDetails({ ailment }: { ailment: AilmentRecord }) {
+  const [selectedTab, setSelectedTab] = useState<'remedies' | 'yoga'>('remedies')
+  const hasYoga = ailment.yogaPractices.length > 0
+  const tab = hasYoga ? selectedTab : 'remedies'
+
   return (
-    <Stack spacing={{ xs: 4, sm: 5 }}>
+    <Stack spacing={3}>
       <Box>
-        <Typography variant="overline" color="primary.main">Ailment guide</Typography>
-        <Typography component="h1" variant="h1"><CatalogIcon icon={ailment.icon} />{ailment.name}</Typography>
-        {ailment.summary && (
-          <Typography color="text.secondary" sx={{ mt: 1.5, fontSize: '1.125rem' }}>{ailment.summary}</Typography>
-        )}
-        {ailment.aliases.length > 0 && (
-          <Typography color="text.secondary" sx={{ mt: 1 }}>Also known as {ailment.aliases.join(', ')}</Typography>
+        <Typography component="h1" variant="h1">{ailment.name}</Typography>
+        {ailment.otherCommonNames.length > 0 && (
+          <Typography color="text.secondary" sx={{ mt: 1 }}>Also known as {ailment.otherCommonNames.join(', ')}</Typography>
         )}
       </Box>
 
-      <RemedyList key={ailment.id} guide={ailment} section="ailments" yogaLinks={ailment.relatedYogaPractices} />
-
-      {ailment.care && <Box component="aside" aria-labelledby="care-heading" sx={{ bgcolor: '#e9eee4', borderRadius: 2, p: { xs: 3, sm: 4 } }}>
-        <Typography id="care-heading" component="h2" variant="h3">When to seek care</Typography>
-        <Typography sx={{ my: 1 }}>{ailment.care.guidance}</Typography>
-        <Link href={ailment.care.source.url} target="_blank" rel="noopener noreferrer" underline="hover" sx={{ fontWeight: 600 }}>{ailment.care.source.name}</Link>
-      </Box>}
+      <Tabs value={tab} onChange={(_, next: 'remedies' | 'yoga') => setSelectedTab(next)}
+        aria-label="Ailment content" sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tab id="home-remedies-tab" aria-controls="home-remedies-panel" value="remedies" label="Home Remedies" />
+        {hasYoga && <Tab id="yoga-practices-tab" aria-controls="yoga-practices-panel" value="yoga" label="Yoga Practices" />}
+      </Tabs>
+      <Box role="tabpanel" id="home-remedies-panel" aria-labelledby="home-remedies-tab" hidden={tab !== 'remedies'}>
+        {tab === 'remedies' && <RemedyList ailment={ailment} />}
+      </Box>
+      {hasYoga && (
+        <Box role="tabpanel" id="yoga-practices-panel" aria-labelledby="yoga-practices-tab" hidden={tab !== 'yoga'}>
+          <Stack spacing={2}>
+            {ailment.yogaPractices.map(({ name, link }) => (
+              <Card component="article" variant="outlined" key={link}>
+                <CardActionArea component={Link} to={link} sx={{ p: { xs: 3, sm: 4 } }}>
+                  <Typography component="h2" variant="h3">{name}</Typography>
+                </CardActionArea>
+              </Card>
+            ))}
+          </Stack>
+        </Box>
+      )}
     </Stack>
   )
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { MouseEvent } from 'react'
 import {
-  Box, Button, Container, Link, Menu, MenuItem, Stack,
+  Box, Button, Container, Link, Menu, MenuItem, Stack, Typography,
 } from '@mui/material'
 import { Outlet, Link as RouterLink } from 'react-router'
 import { useCatalog } from './catalog'
@@ -66,12 +66,21 @@ function Header() {
 
 export default function App() {
   return (
-    <>
+    <Stack sx={{ minHeight: '100dvh' }}>
       <Header />
-      <Container component="main" maxWidth="md" sx={{ pt: { xs: 4, md: 7 }, pb: { xs: 5, md: 8 } }}>
+      <Container component="main" maxWidth="md" sx={{ flex: 1, pt: { xs: 4, md: 7 }, pb: { xs: 5, md: 8 } }}>
         <Outlet />
       </Container>
-    </>
+      <Box component="footer" sx={{ bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
+        <Container maxWidth="md" sx={{ py: 3 }}>
+          <Typography variant="body2" color="text.secondary">
+            For personal reference only. For medical advice, diagnosis, or treatment, speak with a qualified healthcare professional.{' '}
+            <Link href="https://github.com/bhavin-r-shah/my-wellness-library/blob/main/DISCLAIMER.md"
+              target="_blank" rel="noopener noreferrer">Full disclaimer</Link>
+          </Typography>
+        </Container>
+      </Box>
+    </Stack>
   )
 }
  

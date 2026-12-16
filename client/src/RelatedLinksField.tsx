@@ -1,13 +1,13 @@
 import { Autocomplete, TextField } from '@mui/material'
-import type { YogaPracticeLink } from './ailments'
+import type { CatalogLink } from './ailments'
 
 export default function RelatedLinksField({
   label, options, value, onChange,
 }: {
   label: string
-  options: YogaPracticeLink[]
-  value: YogaPracticeLink[]
-  onChange: (value: YogaPracticeLink[]) => void
+  options: CatalogLink[]
+  value: CatalogLink[]
+  onChange: (value: CatalogLink[]) => void
 }) {
   return (
     <Autocomplete
