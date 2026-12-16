@@ -4,9 +4,10 @@ import {
   Box, Button, Container, Link, Menu, MenuItem, Stack,
 } from '@mui/material'
 import { Outlet, Link as RouterLink } from 'react-router'
-import { ailments } from './ailments'
+import { useCatalog } from './catalog'
 
 function Header() {
+  const ailments = useCatalog()
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const open = Boolean(menuAnchor)
   const closeMenu = () => setMenuAnchor(null)

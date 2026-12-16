@@ -1,6 +1,6 @@
 import { Alert, Card, Link, Stack, Typography } from '@mui/material'
 import { Link as RouterLink, useParams } from 'react-router'
-import { ailments } from './ailments'
+import { useCatalog } from './catalog'
 import GuideList from './GuideList'
 import { yogaGuides } from './yoga'
 
@@ -19,6 +19,7 @@ export function YogaHome() {
 }
 
 export function YogaDetail() {
+  const ailments = useCatalog()
   const { slug } = useParams()
   const guide = yogaGuides.find((item) => item.slug === slug)
 

@@ -1,22 +1,39 @@
-type Remedy = {
+import { acidityYoga, gasYoga } from './yoga'
+
+export type Remedy = {
   id: string
   name: string
+  icon?: string
   image?: { src: string; alt: string }
   summary: string
   note?: string
   source?: { name: string; url: string }
   inlineSource?: boolean
+  yogaSlug?: string
 }
 
-type Ailment = {
+export type Ailment = {
   id: string
   slug: string
   name: string
+  icon?: string
   aliases: string[]
   summary: string
   remedies: Remedy[]
   yogaSlug?: string
   care?: { guidance: string; source: { name: string; url: string } }
+}
+
+function yogaRemedy(guide: typeof gasYoga): Remedy {
+  const topic = guide.name.toLowerCase()
+  return {
+    id: `remedy-yoga-${guide.slug}`,
+    name: `Yoga for ${topic}`,
+    summary: 'Watch',
+    inlineSource: true,
+    source: { name: `the yoga video for ${topic}`, url: guide.video },
+    yogaSlug: guide.slug,
+  }
 }
 
 export const ailments: Ailment[] = [
@@ -81,7 +98,7 @@ export const ailments: Ailment[] = [
     name: 'Stomach Gas',
     aliases: ['gas'],
     summary: 'Browse the traditional hing and kadha remedies and find the related yoga video.',
-    yogaSlug: 'gas',
+    yogaSlug: gasYoga.slug,
     remedies: [
       {
         id: 'remedy-hing',
@@ -102,6 +119,7 @@ export const ailments: Ailment[] = [
         inlineSource: true,
         source: { name: 'the kadha video for gas coming up the stomach', url: 'https://www.youtube.com/shorts/XHpZ1oMKC0Q' },
       },
+      yogaRemedy(gasYoga),
     ],
   },
   {
@@ -110,7 +128,7 @@ export const ailments: Ailment[] = [
     name: 'Acidity',
     aliases: [],
     summary: 'Browse two remedy videos and find the related yoga video.',
-    yogaSlug: 'acidity',
+    yogaSlug: acidityYoga.slug,
     remedies: [
       {
         id: 'remedy-acidity-short',
@@ -126,6 +144,7 @@ export const ailments: Ailment[] = [
         inlineSource: true,
         source: { name: 'the second acidity remedy video', url: 'https://www.youtube.com/watch?v=VSHsA8smEzI' },
       },
+      yogaRemedy(acidityYoga),
     ],
   },
 ]
