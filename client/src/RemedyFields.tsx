@@ -2,16 +2,17 @@ import { Button, Stack, TextField, Typography } from '@mui/material'
 import type { RemedyFieldsValue } from './remedyForm'
 
 export default function RemedyFields({
-  value, onChange,
+  value, onChange, mediaLabel = 'Image',
 }: {
   value: RemedyFieldsValue
+  mediaLabel?: 'Image' | 'Icon'
   onChange: (value: RemedyFieldsValue) => void
 }) {
   return (
     <Stack spacing={2}>
       <TextField label="Name" required value={value.name}
         onChange={(event) => onChange({ ...value, name: event.target.value })} />
-      <TextField label="Icon" value={value.icon} helperText="Use an emoji or an image URL."
+      <TextField label={mediaLabel} value={value.icon} helperText="Use an image URL or an emoji."
         onChange={(event) => onChange({ ...value, icon: event.target.value })} />
       <TextField label="Details" multiline minRows={3} value={value.details}
         onChange={(event) => onChange({ ...value, details: event.target.value })} />

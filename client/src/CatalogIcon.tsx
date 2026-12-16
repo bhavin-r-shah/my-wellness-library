@@ -1,12 +1,9 @@
 import { Box } from '@mui/material'
-
-function isImageIcon(value: string) {
-  return /^https?:\/\//i.test(value) || /^\/(?!\/)/.test(value)
-}
+import { isImageSource } from './media'
 
 export default function CatalogIcon({ icon }: { icon?: string }) {
   if (!icon) return null
-  if (isImageIcon(icon)) {
+  if (isImageSource(icon)) {
     return (
       <Box component="img" src={icon} alt="" loading="lazy" referrerPolicy="no-referrer"
         sx={{ width: '1.2em', height: '1.2em', objectFit: 'contain', verticalAlign: 'middle', mr: 1 }} />

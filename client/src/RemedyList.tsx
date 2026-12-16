@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Button, Card, Stack, Typography } from '@mui/material'
+import { Box, Button, Card, Stack, Typography } from '@mui/material'
 import type { Ailment } from './ailments'
 import { saveRemedy } from './catalog'
 import CatalogIcon from './CatalogIcon'
 import EntryContent from './EntryContent'
+import { isImageSource } from './media'
 import RemedyDialog from './RemedyDialog'
 
 export default function RemedyList({ ailment }: { ailment: Ailment }) {
@@ -13,19 +14,31 @@ export default function RemedyList({ ailment }: { ailment: Ailment }) {
   return (
     <Stack spacing={2}>
       {ailment.homeRemedies.length === 0 && <Typography color="text.secondary">No home remedies listed.</Typography>}
-      {ailment.homeRemedies.map((remedy) => (
-        <Card component="article" variant="outlined" key={remedy.id}>
-          <Stack spacing={2} sx={{ p: { xs: 3, sm: 4 } }}>
-            <Typography component="h2" variant="h3"><CatalogIcon icon={remedy.icon} />{remedy.name}</Typography>
-            <EntryContent entry={remedy} />
-            <Stack direction="row" spacing={1} sx={{ alignSelf: 'start' }}>
-              <Button aria-label={`Edit ${remedy.name}`} onClick={() => setDialog({ id: remedy.id, deleting: false })}>Edit</Button>
-              <Button color="error" aria-label={`Delete ${remedy.name}`}
-                onClick={() => setDialog({ id: remedy.id, deleting: true })}>Delete</Button>
+      {ailment.homeRemedies.map((remedy) => {
+        const hasImage = isImageSource(remedy.icon)
+
+        return (
+          <Card component="article" variant="outlined" key={remedy.id}
+            sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: hasImage ? '3fr 2fr' : '1fr' } }}>
+            <Stack spacing={2} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
+              <Typography component="h2" variant="h3">
+                {!hasImage && <CatalogIcon icon={remedy.icon} />}{remedy.name}
+              </Typography>
+              <EntryContent entry={remedy} />
+              <Stack direction="row" spacing={1} sx={{ alignSelf: 'start' }}>
+                <Button aria-label={`Edit ${remedy.name}`} onClick={() => setDialog({ id: remedy.id, deleting: false })}>Edit</Button>
+                <Button color="error" aria-label={`Delete ${remedy.name}`}
+                  onClick={() => setDialog({ id: remedy.id, deleting: true })}>Delete</Button>
+              </Stack>
             </Stack>
-          </Stack>
-        </Card>
-      ))}
+            {hasImage && (
+              <Box component="img" src={remedy.icon} alt="" width={640} height={640} loading="lazy"
+                referrerPolicy="no-referrer"
+                sx={{ width: '100%', height: { xs: 220, md: '100%' }, minHeight: 0, objectFit: 'cover', bgcolor: 'primary.dark' }} />
+            )}
+          </Card>
+        )
+      })}
       {dialog && selected && (
         <RemedyDialog kind="remedy" deleting={dialog.deleting} value={selected}
           onSave={(remedy) => saveRemedy(ailment.id, selected.id, remedy)}

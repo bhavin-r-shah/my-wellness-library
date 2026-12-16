@@ -48,7 +48,7 @@ export default function RemedyDialog({
             <DialogContentText>Remove “{editor.value?.name}”?</DialogContentText>
           ) : (
             <>
-              <RemedyFields value={fields} onChange={setFields} />
+              <RemedyFields value={fields} onChange={setFields} mediaLabel={editor.kind === 'remedy' ? 'Image' : 'Icon'} />
               {editor.kind === 'yoga practice' && (
                 <RelatedLinksField label="Related ailments" options={editor.ailments}
                   value={relatedAilments} onChange={setRelatedAilments} />
