@@ -48,13 +48,14 @@ function Header() {
               onClose={closeMenu}
               slotProps={{ list: { 'aria-labelledby': 'ailments-button' } }}
             >
+              <MenuItem component={RouterLink} to="/ailments" onClick={closeMenu}>All ailments</MenuItem>
               {ailments.map((ailment) => (
                 <MenuItem key={ailment.id} component={RouterLink} to={`/ailments/${ailment.slug}`} onClick={closeMenu}>
                   {ailment.name}
                 </MenuItem>
               ))}
             </Menu>
-            <Button disabled>Yoga &amp; Wellness</Button>
+            <Button component={RouterLink} to="/yoga">Yoga &amp; Wellness</Button>
           </Stack>
         </Stack>
       </Container>
