@@ -7,6 +7,7 @@ import EntryContent from '../shared/EntryContent'
 import { isImageSource } from '../shared/media'
 import EntryDialog from '../shared/EntryDialog'
 
+/** Displays an ailment’s remedy cards and opens their edit or delete dialogs. */
 export default function RemedyList({ ailment }: { ailment: Ailment }) {
   const [dialog, setDialog] = useState<{ deleting: boolean; id: string }>()
   const selected = ailment.homeRemedies.find((remedy) => remedy.id === dialog?.id)

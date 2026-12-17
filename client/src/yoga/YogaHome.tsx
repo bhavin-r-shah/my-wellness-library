@@ -5,6 +5,7 @@ import GuideList from '../shared/GuideList'
 import YogaPracticeDialog from './YogaPracticeDialog'
 import { savePractice, useYogaPractices } from './yogaData'
 
+/** Lists available yoga practices and opens the form for adding one. */
 export function YogaHome() {
   const practices = useYogaPractices()
   const navigate = useNavigate()

@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 import { isImageSource } from './media'
 
+/** Renders an optional image or emoji beside an entry name. */
 export default function EntryIcon({ icon }: { icon?: string }) {
   if (!icon) return null
   if (isImageSource(icon)) {

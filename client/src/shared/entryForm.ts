@@ -2,6 +2,7 @@ import type { Entry } from './entry'
 
 export type EntryFieldsValue = Omit<Entry, 'id'>
 
+/** Creates form values from an existing entry or initializes an empty draft. */
 export function entryFields(entry?: Entry): EntryFieldsValue {
   return {
     name: entry?.name ?? '',
@@ -11,6 +12,7 @@ export function entryFields(entry?: Entry): EntryFieldsValue {
   }
 }
 
+/** Checks that the name is present and each reference is an HTTP or HTTPS URL without credentials. */
 export function validEntry(fields: EntryFieldsValue) {
   return Boolean(fields.name.trim()) && fields.referenceLinks.every(({ link }) => {
     try {
@@ -22,6 +24,7 @@ export function validEntry(fields: EntryFieldsValue) {
   })
 }
 
+/** Converts a form draft into a record by assigning its ID and trimming its fields. */
 export function toEntry(fields: EntryFieldsValue, id: string): Entry {
   return {
     id,

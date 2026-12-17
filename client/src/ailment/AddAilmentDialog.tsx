@@ -10,10 +10,12 @@ import RelatedLinksField from '../shared/RelatedLinksField'
 import EntryFields from '../shared/EntryFields'
 import { entryFields, toEntry, validEntry } from '../shared/entryForm'
 
+/** Creates an empty remedy draft with an ID that stays stable as rows are added or removed. */
 function newRemedy() {
   return { id: crypto.randomUUID(), fields: entryFields() }
 }
 
+/** Collects a new ailment’s name, alternate names, remedies, and related yoga practices. */
 export default function AddAilmentDialog({ onClose, onSave }: { onClose: () => void; onSave: (slug: string) => void }) {
   const [name, setName] = useState('')
   const [aliases, setAliases] = useState('')
@@ -22,6 +24,7 @@ export default function AddAilmentDialog({ onClose, onSave }: { onClose: () => v
   const [error, setError] = useState('')
   const yogaOptions = useYogaPractices().map((practice) => ({ name: practice.name, link: `/yoga/${practice.id}` }))
 
+  /** Validates and saves the ailment, then passes its slug back for navigation. */
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!name.trim() || remedies.some(({ fields }) => !validEntry(fields))) {

@@ -1,6 +1,7 @@
 import { Button, Stack, TextField, Typography } from '@mui/material'
 import type { EntryFieldsValue } from './entryForm'
 
+/** Renders controlled fields for an entry’s name, image or icon, details, and reference links. */
 export default function EntryFields({
   value, onChange, mediaLabel = 'Image',
 }: {

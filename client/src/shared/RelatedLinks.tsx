@@ -2,6 +2,7 @@ import { Box, Link, Stack, Typography } from '@mui/material'
 import { Link as RouterLink } from 'react-router'
 import type { PageLink } from './entry'
 
+/** Lists links to related pages when at least one link is available. */
 export default function RelatedLinks({ title, links }: { title: string; links?: PageLink[] }) {
   if (!links?.length) return null
 

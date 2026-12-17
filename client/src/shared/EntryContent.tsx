@@ -1,6 +1,7 @@
 import { Box, Link, Stack, Typography } from '@mui/material'
 import type { Entry } from './entry'
 
+/** Displays entry details and opens reference links in new tabs. */
 export default function EntryContent({ entry }: { entry: Entry }) {
   return (
     <>

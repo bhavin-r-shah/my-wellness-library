@@ -8,6 +8,7 @@ import EntryContent from '../shared/EntryContent'
 import RelatedLinks from '../shared/RelatedLinks'
 import YogaPracticeDialog from './YogaPracticeDialog'
 
+/** Finds the yoga practice for the current URL and redirects older URLs to its current address. */
 export function YogaDetail() {
   const { slug } = useParams()
   const { hash } = useLocation()
@@ -21,6 +22,7 @@ export function YogaDetail() {
   if (!practice) {
     return <Alert severity="info"><Link component={RouterLink} to="/yoga">Browse yoga practices</Link></Alert>
   }
+  // Replace the old URL so the back button skips the redirect.
   if (slug !== practice.id || hash) {
     return <Navigate to={`/yoga/${practice.id}`} replace />
   }
@@ -28,6 +30,7 @@ export function YogaDetail() {
   return <PracticeDetails key={practice.id} practice={practice} />
 }
 
+/** Displays a yoga practice, its related ailments, and its edit and delete actions. */
 function PracticeDetails({ practice }: { practice: YogaPractice }) {
   const navigate = useNavigate()
   const [action, setAction] = useState<'edit' | 'delete'>()

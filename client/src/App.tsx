@@ -6,12 +6,15 @@ import {
 import { Outlet, Link as RouterLink } from 'react-router'
 import { useAilments } from './ailment/ailmentData'
 
+/** Renders the site navigation and opens the menu of available ailments. */
 function Header() {
   const ailments = useAilments()
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const open = Boolean(menuAnchor)
+  /** Closes the ailments menu by clearing its anchor. */
   const closeMenu = () => setMenuAnchor(null)
 
+  /** Opens the ailments menu at the button that triggered it. */
   function openMenu(event: MouseEvent<HTMLButtonElement>) {
     setMenuAnchor(event.currentTarget)
   }
@@ -64,6 +67,7 @@ function Header() {
   )
 }
 
+/** Wraps the current route with the shared navigation and disclaimer footer. */
 export default function App() {
   return (
     <Stack sx={{ minHeight: '100dvh' }}>

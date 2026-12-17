@@ -4,6 +4,7 @@ import EntryDialog from '../shared/EntryDialog'
 import RelatedLinksField from '../shared/RelatedLinksField'
 import type { YogaPractice } from './yoga'
 
+/** Adds related ailment selection to the shared entry dialog for yoga practices. */
 export default function YogaPracticeDialog({
   value, deleting, onClose, onSave,
 }: {

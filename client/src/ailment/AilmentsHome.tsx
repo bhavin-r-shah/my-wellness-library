@@ -5,6 +5,7 @@ import GuideList from '../shared/GuideList'
 import AddAilmentDialog from './AddAilmentDialog'
 import { useAilments } from './ailmentData'
 
+/** Lists available ailments and opens the form for adding one. */
 export function AilmentsHome() {
   const ailments = useAilments()
   const navigate = useNavigate()

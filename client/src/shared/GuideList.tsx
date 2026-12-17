@@ -9,6 +9,7 @@ type GuideListProps = {
   guides: { icon?: string; name: string; path: string; summary?: string }[]
 }
 
+/** Renders a responsive grid of cards that navigate to their detail pages. */
 export default function GuideList({ title, action, guides }: GuideListProps) {
   return (
     <Stack spacing={4}>

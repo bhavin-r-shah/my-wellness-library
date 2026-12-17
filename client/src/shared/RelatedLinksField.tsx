@@ -1,6 +1,7 @@
 import { Autocomplete, TextField } from '@mui/material'
 import type { PageLink } from './entry'
 
+/** Lets users select several related pages and identifies each selection by its URL. */
 export default function RelatedLinksField({
   label, options, value, onChange,
 }: {

@@ -15,6 +15,7 @@ type StoredEdits = {
   yogaRoutes: Record<string, string>
 }
 
+/** Reads a local storage key and returns null if the browser blocks access. */
 function storedValue(key: string) {
   try {
     return localStorage.getItem(key)
@@ -23,8 +24,10 @@ function storedValue(key: string) {
   }
 }
 
+/** Returns the current storage payload, falling back to the previous format when needed. */
 const snapshot = () => storedValue(storageKey) ?? storedValue(previousKey)
 
+/** Parses browser edits, migrating older data or returning defaults when it cannot be read. */
 function readEdits(stored: string | null): StoredEdits {
   if (stored) {
     try {
@@ -39,12 +42,15 @@ function readEdits(stored: string | null): StoredEdits {
   return { addedAilments: [], remedies: {}, practices: {}, yogaRoutes: builtinYogaRoutes }
 }
 
+/** Listens for saved edits from this tab and other tabs and returns a cleanup function. */
 function subscribe(listener: () => void) {
+  /** Notifies subscribers when another tab changes the relevant keys or clears local storage. */
   function onStorage(event: StorageEvent) {
     if (event.key === storageKey || event.key === previousKey || event.key === null) listener()
   }
 
   window.addEventListener('storage', onStorage)
+  // The browser storage event only reaches other tabs.
   window.addEventListener(catalogChanged, listener)
   return () => {
     window.removeEventListener('storage', onStorage)
@@ -52,15 +58,18 @@ function subscribe(listener: () => void) {
   }
 }
 
+/** Writes edits to local storage and notifies subscribers in the current tab. */
 function saveEdits(edits: StoredEdits) {
   localStorage.setItem(storageKey, JSON.stringify(edits))
   window.dispatchEvent(new Event(catalogChanged))
 }
 
+/** Reads saved edits and keeps React in sync when storage changes. */
 export function useStoredEdits() {
   return readEdits(useSyncExternalStore(subscribe, snapshot))
 }
 
+/** Reads the latest edits, applies an update, saves it, and returns the update’s result. */
 export function updateStoredEdits<T>(update: (edits: StoredEdits) => T) {
   const edits = readEdits(snapshot())
   const result = update(edits)

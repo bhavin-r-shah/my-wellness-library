@@ -14,6 +14,7 @@ type EntryDialogProps = {
   onClose: () => void
 }
 
+/** Provides the shared form and delete confirmation for remedies and yoga practices. */
 export default function EntryDialog({
   deleting = false, kind, value, children, onClose, onSave,
 }: EntryDialogProps) {
@@ -21,6 +22,7 @@ export default function EntryDialog({
   const [error, setError] = useState('')
   const action = deleting ? 'Delete' : value ? 'Edit' : 'Add'
 
+  /** Validates form changes, keeps an existing ID or creates one, and passes the result to the save handler. */
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!deleting && !validEntry(fields)) {

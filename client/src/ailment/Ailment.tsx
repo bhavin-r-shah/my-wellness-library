@@ -5,6 +5,7 @@ import type { Ailment as AilmentRecord } from './ailment'
 import { useAilments } from './ailmentData'
 import RemedyList from './RemedyList'
 
+/** Loads the ailment for the current URL and sets the page title. */
 export default function Ailment() {
   const { slug } = useParams()
   const ailment = useAilments().find((item) => item.slug === slug)
@@ -21,9 +22,11 @@ export default function Ailment() {
   return <AilmentDetails key={ailment.id} ailment={ailment} />
 }
 
+/** Shows the ailment’s remedies and offers a Yoga Practices tab when practices are linked. */
 function AilmentDetails({ ailment }: { ailment: AilmentRecord }) {
   const [selectedTab, setSelectedTab] = useState<'remedies' | 'yoga'>('remedies')
   const hasYoga = ailment.yogaPractices.length > 0
+  // Return to Home Remedies if the last linked practice is deleted while this page is open.
   const tab = hasYoga ? selectedTab : 'remedies'
 
   return (
