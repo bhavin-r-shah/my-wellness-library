@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import { isImageSource } from './media'
 
-export default function CatalogIcon({ icon }: { icon?: string }) {
+export default function EntryIcon({ icon }: { icon?: string }) {
   if (!icon) return null
   if (isImageSource(icon)) {
     return (

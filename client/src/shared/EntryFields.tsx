@@ -1,12 +1,12 @@
 import { Button, Stack, TextField, Typography } from '@mui/material'
-import type { RemedyFieldsValue } from './remedyForm'
+import type { EntryFieldsValue } from './entryForm'
 
-export default function RemedyFields({
+export default function EntryFields({
   value, onChange, mediaLabel = 'Image',
 }: {
-  value: RemedyFieldsValue
+  value: EntryFieldsValue
   mediaLabel?: 'Image' | 'Icon'
-  onChange: (value: RemedyFieldsValue) => void
+  onChange: (value: EntryFieldsValue) => void
 }) {
   return (
     <Stack spacing={2}>

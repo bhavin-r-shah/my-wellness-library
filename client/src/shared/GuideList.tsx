@@ -1,7 +1,7 @@
 import { Box, Card, CardActionArea, CardContent, Stack, Typography } from '@mui/material'
 import { Link } from 'react-router'
 import type { ReactNode } from 'react'
-import CatalogIcon from './CatalogIcon'
+import EntryIcon from './EntryIcon'
 
 type GuideListProps = {
   title: string
@@ -28,7 +28,7 @@ export default function GuideList({ title, action, guides }: GuideListProps) {
             <CardActionArea component={Link} to={guide.path} sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'baseline', justifyContent: 'space-between' }}>
-                  <Typography component="h2" variant="h3"><CatalogIcon icon={guide.icon} />{guide.name}</Typography>
+                  <Typography component="h2" variant="h3"><EntryIcon icon={guide.icon} />{guide.name}</Typography>
                   <Typography aria-hidden="true" color="primary.main">→</Typography>
                 </Stack>
                 {guide.summary && <Typography color="text.secondary" sx={{ mt: 0.75 }}>{guide.summary}</Typography>}

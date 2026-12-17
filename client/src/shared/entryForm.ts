@@ -1,17 +1,17 @@
-import type { Remedy } from './ailments'
+import type { Entry } from './entry'
 
-export type RemedyFieldsValue = Omit<Remedy, 'id'>
+export type EntryFieldsValue = Omit<Entry, 'id'>
 
-export function remedyFields(remedy?: Remedy): RemedyFieldsValue {
+export function entryFields(entry?: Entry): EntryFieldsValue {
   return {
-    name: remedy?.name ?? '',
-    icon: remedy?.icon ?? '',
-    details: remedy?.details ?? '',
-    referenceLinks: remedy?.referenceLinks ?? [],
+    name: entry?.name ?? '',
+    icon: entry?.icon ?? '',
+    details: entry?.details ?? '',
+    referenceLinks: entry?.referenceLinks ?? [],
   }
 }
 
-export function validRemedy(fields: RemedyFieldsValue) {
+export function validEntry(fields: EntryFieldsValue) {
   return Boolean(fields.name.trim()) && fields.referenceLinks.every(({ link }) => {
     try {
       const url = new URL(link.trim())
@@ -22,7 +22,7 @@ export function validRemedy(fields: RemedyFieldsValue) {
   })
 }
 
-export function toRemedy(fields: RemedyFieldsValue, id: string): Remedy {
+export function toEntry(fields: EntryFieldsValue, id: string): Entry {
   return {
     id,
     name: fields.name.trim(),

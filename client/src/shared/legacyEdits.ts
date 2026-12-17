@@ -1,4 +1,7 @@
-import type { Ailment, CatalogLink, Remedy, YogaPractice } from './ailments'
+import type { Ailment } from '../ailment/ailment'
+import type { YogaPractice } from '../yoga/yoga'
+import yogaData from '../yoga/yoga.json'
+import type { Entry, PageLink } from './entry'
 
 type PreviousRemedy = {
   id: string
@@ -18,7 +21,7 @@ type PreviousGuide = {
   slug: string
   aliases: string[]
   remedies: PreviousRemedy[]
-  relatedYogaPractices?: CatalogLink[]
+  relatedYogaPractices?: PageLink[]
 }
 
 type PreviousEdits = {
@@ -32,7 +35,7 @@ export const builtinYogaRoutes: Record<string, string> = {
   acidity: 'remedy-yoga-acidity',
 }
 
-function convertRemedy(remedy: PreviousRemedy): Remedy {
+function convertRemedy(remedy: PreviousRemedy): Entry {
   const { id, name, icon, image, summary, note, source, inlineSource } = remedy
   // Legacy descriptions for inline sources were sometimes just the lead-in “Watch”.
   const description = inlineSource && source && /^(Watch|For the .+, watch)$/.test(summary) ? '' : summary
@@ -51,11 +54,11 @@ function convertPractice(practice: PreviousRemedy, fallback?: YogaPractice): Yog
   }
 }
 
-export function migrateCatalog(legacy: PreviousEdits, yogaSeed: YogaPractice[]) {
+export function migrateStoredEdits(legacy: PreviousEdits) {
   const previousRemedies = legacy.remedies ?? {}
   const yogaRoutes = { ...builtinYogaRoutes }
   const practices: Record<string, YogaPractice | null> = {}
-  const seedById = new Map(yogaSeed.map((practice) => [practice.id, practice]))
+  const seedById = new Map(yogaData.map((practice) => [practice.id, practice]))
 
   for (const [slug, id] of Object.entries(builtinYogaRoutes)) {
     const directEdit = previousRemedies[`yoga-${slug}`]?.[id]

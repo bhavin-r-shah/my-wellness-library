@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Alert, Box, Card, CardActionArea, Stack, Tab, Tabs, Typography } from '@mui/material'
 import { Link, useParams } from 'react-router'
-import type { Ailment as AilmentRecord } from './ailments'
-import { useCatalog } from './catalog'
+import type { Ailment as AilmentRecord } from './ailment'
+import { useAilments } from './ailmentData'
 import RemedyList from './RemedyList'
 
 export default function Ailment() {
   const { slug } = useParams()
-  const ailment = useCatalog().find((item) => item.slug === slug)
+  const ailment = useAilments().find((item) => item.slug === slug)
   const title = ailment ? `${ailment.name} | My Wellness Library` : 'My Wellness Library'
 
   useEffect(() => {

@@ -3,27 +3,28 @@ import type { FormEvent } from 'react'
 import {
   Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography,
 } from '@mui/material'
-import type { CatalogLink } from './ailments'
-import { addAilment, useYogaCatalog } from './catalog'
-import RelatedLinksField from './RelatedLinksField'
-import RemedyFields from './RemedyFields'
-import { remedyFields, toRemedy, validRemedy } from './remedyForm'
+import type { PageLink } from '../shared/entry'
+import { addAilment } from './ailmentData'
+import { useYogaPractices } from '../yoga/yogaData'
+import RelatedLinksField from '../shared/RelatedLinksField'
+import EntryFields from '../shared/EntryFields'
+import { entryFields, toEntry, validEntry } from '../shared/entryForm'
 
 function newRemedy() {
-  return { id: crypto.randomUUID(), fields: remedyFields() }
+  return { id: crypto.randomUUID(), fields: entryFields() }
 }
 
 export default function AddAilmentDialog({ onClose, onSave }: { onClose: () => void; onSave: (slug: string) => void }) {
   const [name, setName] = useState('')
   const [aliases, setAliases] = useState('')
-  const [yogaPractices, setYogaPractices] = useState<CatalogLink[]>([])
+  const [yogaPractices, setYogaPractices] = useState<PageLink[]>([])
   const [remedies, setRemedies] = useState(() => [newRemedy()])
   const [error, setError] = useState('')
-  const yogaOptions = useYogaCatalog().map((practice) => ({ name: practice.name, link: `/yoga/${practice.id}` }))
+  const yogaOptions = useYogaPractices().map((practice) => ({ name: practice.name, link: `/yoga/${practice.id}` }))
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    if (!name.trim() || remedies.some(({ fields }) => !validRemedy(fields))) {
+    if (!name.trim() || remedies.some(({ fields }) => !validEntry(fields))) {
       setError('Enter the ailment name and each remedy name. Reference links must be HTTP or HTTPS URLs.')
       return
     }
@@ -33,7 +34,7 @@ export default function AddAilmentDialog({ onClose, onSave }: { onClose: () => v
       slug = addAilment({
         name: name.trim(),
         otherCommonNames: [...new Set(aliases.split(/[,\n]/).map((alias) => alias.trim()).filter(Boolean))],
-        homeRemedies: remedies.map(({ id, fields }) => toRemedy(fields, id)),
+        homeRemedies: remedies.map(({ id, fields }) => toEntry(fields, id)),
         yogaPractices,
       })
     } catch {
@@ -58,7 +59,7 @@ export default function AddAilmentDialog({ onClose, onSave }: { onClose: () => v
             {remedies.map(({ id, fields }, index) => (
               <Box key={id} component="fieldset" sx={{ minWidth: 0, m: 0, p: 2, border: 1, borderRadius: 2, borderColor: 'divider' }}>
                 <Typography component="legend" sx={{ px: 1 }}>Remedy {index + 1}</Typography>
-                <RemedyFields value={fields} onChange={(nextFields) => {
+                <EntryFields value={fields} onChange={(nextFields) => {
                   setRemedies((current) => current.map((item) => item.id === id ? { id, fields: nextFields } : item))
                 }} />
                 <Button color="error" aria-label={`Remove remedy ${index + 1}`} sx={{ mt: 1 }}

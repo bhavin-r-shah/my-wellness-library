@@ -1,7 +1,7 @@
 import { Box, Link, Stack, Typography } from '@mui/material'
-import type { Remedy } from './ailments'
+import type { Entry } from './entry'
 
-export default function EntryContent({ entry }: { entry: Remedy }) {
+export default function EntryContent({ entry }: { entry: Entry }) {
   return (
     <>
       {entry.details && <Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{entry.details}</Typography>}
