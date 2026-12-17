@@ -1,13 +1,14 @@
 import { Autocomplete, TextField } from '@mui/material'
-import type { CatalogLink } from './ailments'
+import type { PageLink } from './entry'
 
+/** Lets users select several related pages and identifies each selection by its URL. */
 export default function RelatedLinksField({
   label, options, value, onChange,
 }: {
   label: string
-  options: CatalogLink[]
-  value: CatalogLink[]
-  onChange: (value: CatalogLink[]) => void
+  options: PageLink[]
+  value: PageLink[]
+  onChange: (value: PageLink[]) => void
 }) {
   return (
     <Autocomplete

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Box, Button, Card, Stack, Typography } from '@mui/material'
-import type { Ailment } from './ailments'
-import { saveRemedy } from './catalog'
-import CatalogIcon from './CatalogIcon'
-import EntryContent from './EntryContent'
-import { isImageSource } from './media'
-import RemedyDialog from './RemedyDialog'
+import type { Ailment } from './ailment'
+import { saveRemedy } from './ailmentData'
+import EntryIcon from '../shared/EntryIcon'
+import EntryContent from '../shared/EntryContent'
+import { isImageSource } from '../shared/media'
+import EntryDialog from '../shared/EntryDialog'
 
+/** Displays an ailment’s remedy cards and opens their edit or delete dialogs. */
 export default function RemedyList({ ailment }: { ailment: Ailment }) {
   const [dialog, setDialog] = useState<{ deleting: boolean; id: string }>()
   const selected = ailment.homeRemedies.find((remedy) => remedy.id === dialog?.id)
@@ -22,7 +23,7 @@ export default function RemedyList({ ailment }: { ailment: Ailment }) {
             sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: hasImage ? '3fr 2fr' : '1fr' } }}>
             <Stack spacing={2} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
               <Typography component="h2" variant="h3">
-                {!hasImage && <CatalogIcon icon={remedy.icon} />}{remedy.name}
+                {!hasImage && <EntryIcon icon={remedy.icon} />}{remedy.name}
               </Typography>
               <EntryContent entry={remedy} />
               <Stack direction="row" spacing={1} sx={{ alignSelf: 'start' }}>
@@ -40,7 +41,7 @@ export default function RemedyList({ ailment }: { ailment: Ailment }) {
         )
       })}
       {dialog && selected && (
-        <RemedyDialog kind="remedy" deleting={dialog.deleting} value={selected}
+        <EntryDialog kind="remedy" deleting={dialog.deleting} value={selected}
           onSave={(remedy) => saveRemedy(ailment.id, selected.id, remedy)}
           onClose={() => setDialog(undefined)} />
       )}

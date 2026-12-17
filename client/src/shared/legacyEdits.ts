@@ -1,4 +1,7 @@
-import type { Ailment, CatalogLink, Remedy, YogaPractice } from './ailments'
+import type { Ailment } from '../ailment/ailment'
+import type { YogaPractice } from '../yoga/yoga'
+import yogaData from '../yoga/yoga.json'
+import type { Entry, PageLink } from './entry'
 
 type PreviousRemedy = {
   id: string
@@ -18,7 +21,7 @@ type PreviousGuide = {
   slug: string
   aliases: string[]
   remedies: PreviousRemedy[]
-  relatedYogaPractices?: CatalogLink[]
+  relatedYogaPractices?: PageLink[]
 }
 
 type PreviousEdits = {
@@ -32,7 +35,8 @@ export const builtinYogaRoutes: Record<string, string> = {
   acidity: 'remedy-yoga-acidity',
 }
 
-function convertRemedy(remedy: PreviousRemedy): Remedy {
+/** Converts an older remedy into the current details, icon, and reference link fields. */
+function convertRemedy(remedy: PreviousRemedy): Entry {
   const { id, name, icon, image, summary, note, source, inlineSource } = remedy
   // Legacy descriptions for inline sources were sometimes just the lead-in “Watch”.
   const description = inlineSource && source && /^(Watch|For the .+, watch)$/.test(summary) ? '' : summary
@@ -43,6 +47,7 @@ function convertRemedy(remedy: PreviousRemedy): Remedy {
   }
 }
 
+/** Converts an older yoga entry and carries over or restores its ailment links. */
 function convertPractice(practice: PreviousRemedy, fallback?: YogaPractice): YogaPractice {
   return {
     ...convertRemedy(practice),
@@ -51,16 +56,18 @@ function convertPractice(practice: PreviousRemedy, fallback?: YogaPractice): Yog
   }
 }
 
-export function migrateCatalog(legacy: PreviousEdits, yogaSeed: YogaPractice[]) {
+/** Converts earlier browser edits and retains routes for old yoga links. */
+export function migrateStoredEdits(legacy: PreviousEdits) {
   const previousRemedies = legacy.remedies ?? {}
   const yogaRoutes = { ...builtinYogaRoutes }
   const practices: Record<string, YogaPractice | null> = {}
-  const seedById = new Map(yogaSeed.map((practice) => [practice.id, practice]))
+  const seedById = new Map(yogaData.map((practice) => [practice.id, practice]))
 
   for (const [slug, id] of Object.entries(builtinYogaRoutes)) {
     const directEdit = previousRemedies[`yoga-${slug}`]?.[id]
     const linkedEdit = Object.entries(previousRemedies)
       .find(([owner, changes]) => owner.startsWith('ailment-') && changes[id])?.[1][id]
+    // Prefer edits made on the yoga page, including explicit deletions.
     const previous = directEdit === undefined ? linkedEdit : directEdit
     if (previous !== undefined) practices[id] = previous && convertPractice(previous, seedById.get(id))
   }
@@ -70,6 +77,7 @@ export function migrateCatalog(legacy: PreviousEdits, yogaSeed: YogaPractice[]) 
       const previous = previousRemedies[guide.id]?.[practice.id]
       if (previous === null) continue
       practices[practice.id] = convertPractice(previous ?? practice)
+      // An old guide URL without a fragment opens its first surviving practice.
       yogaRoutes[guide.slug] ??= practice.id
     }
   }
@@ -81,6 +89,7 @@ export function migrateCatalog(legacy: PreviousEdits, yogaSeed: YogaPractice[]) 
     otherCommonNames: guide.aliases,
     homeRemedies: guide.remedies.map(convertRemedy),
     yogaPractices: (guide.relatedYogaPractices ?? []).map(({ name, link }) => {
+      // Older links used a guide slug and an optional practice ID fragment.
       const [path, practiceId] = link.split('#')
       const id = practiceId || yogaRoutes[path.slice('/yoga/'.length)]
       return { name, link: id ? `/yoga/${id}` : link }
